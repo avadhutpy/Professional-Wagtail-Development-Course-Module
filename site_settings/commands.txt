@@ -1,0 +1,11 @@
+py manage.py publish_schedule
+py manage.py fixtree
+py manage.py purge_revisions
+py manage.py purge_revisions --days=7
+py manage.py update_index
+py manage.py wagtail_update_image_renditions
+py manage.py wagtail_update_image_renditions --purge-only
+
+
+
+

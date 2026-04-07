@@ -1,0 +1,19 @@
+{% load wagtailcore_tags %}
+<div>
+    <div class="rich-text">
+        {{ self.text|richtext }}
+    </div>
+    <a href="{{ self.page.url }}" class="button">
+        
+        {% comment %} 
+        {% if self.button_text %}
+            {{ self.button_text }}
+        {% else %}
+            {{ self.page.title }}
+        {% endif %} 
+        {% endcomment %}
+        {% comment %} {{ course_name }} {% endcomment %}
+        {{ button_copy }}
+
+    </a>
+</div>

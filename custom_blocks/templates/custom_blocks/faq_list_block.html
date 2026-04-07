@@ -1,0 +1,5 @@
+{% load wagtailcore_tags %}
+{% for faq in self  %}
+    <h4>{{ faq.question }}</h4>
+    <p>{{ faq.answer|richtext }}</p>
+{% endfor %}

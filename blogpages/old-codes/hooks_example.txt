@@ -1,0 +1,13 @@
+# Django
+from django.core.cache import cache
+from django.core.cache.utils import make_template_fragment_key
+
+key = make_template_fragment_key("streamfields",page.id,site.id)
+cache.delete(key)
+
+# Wagtail
+
+from wagtail.coreutils import make_wagtail_template_fragment_key
+
+key = make_wagtail_template_fragment_ke("streamfields",page,site)
+cache.delete(key)

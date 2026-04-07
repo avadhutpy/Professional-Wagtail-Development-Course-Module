@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load wagtailcore_tags cache wagtail_cache %}
+
+{% comment %}
+    1. https://docs.wagtail.org/en/stable/topics/writing_templates.html#preview-aware-caching
+    2. cache(Django) => wagtailcache => wagtailpagecache
+    3. wagtailcache -->  tag functions similarly to Django’s cache tag, but will neither cache nor serve cached content when previewing a page (or other model) in Wagtail.
+    4. wagtailpagecache --> is an extension of  wagtailcache , but is also aware of the current page and site, and includes those as part of the cache key. This makes it possible to easily add caching around parts of the page without worrying about the page it’s on.  wagtailpagecache  intentionally makes assumptions - for more customization it’s recommended to use  wagtailcache.
+{% endcomment %}
+{% block content %}
+    {% include 'includes/author.html' with object=self.author %}
+    
+    {% wagtailcache 500 "title-cache" %}
+        <h1>{{ page.title }}</h1>
+    {% endwagtailcache %}
+    {% wagtailpagecache 500 "streamfields" %}
+        <h3>{{ page.subtitle }}</h3>
+            
+        {% for block in page.body %}
+            {% include_block  block %}
+        {% endfor %}
+    {% endwagtailpagecache %}    
+    <h4>Tags:</h4>
+    
+    {% for tag in page.tags.all %}
+        {{ tag.name }}
+    {% endfor %}
+        
+{% endblock content %}

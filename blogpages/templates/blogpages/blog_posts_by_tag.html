@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static wagtailcore_tags %}
+
+
+{% block content %}
+    <h1>Blogs by tags : {{ tag }}</h1>
+    {% for post in posts %}
+        <ol>
+            <li>
+                <a href="{{ post.url }}">{{ post.title }}</a>
+                <p>{{ post.subtitle }}</p>
+                <p>{{ post.body }}</p>
+            </li>
+        </ol>
+    {% endfor %}
+        
+
+{% endblock content %}

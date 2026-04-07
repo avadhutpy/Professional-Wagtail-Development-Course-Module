@@ -1,0 +1,7 @@
+{% load wagtailadmin_tags %}
+{% comment %}wagtail/documents/templates/wagtaildocs/homepage/site_summary_documents.html{% endcomment %}
+<li>
+  {% icon name='doc-full' %}
+  <a href="{% url 'wagtaildocs:index' %}">
+    <span> {{ purchases }}</span> Purchases</a>
+</li>

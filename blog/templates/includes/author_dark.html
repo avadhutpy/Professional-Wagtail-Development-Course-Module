@@ -1,0 +1,15 @@
+{% if warning %}
+    <div class="warning" style="color: yellow; background-color: black; padding: 5px; margin: 5px;">
+        {{ warning }}
+    </div>
+{% endif %}
+    
+
+<div class="author" style="color: seashell; background-color: black;">
+    <div class="author-name">
+        <h4> {{ object.name }}</h4>
+    </div>
+    <div class="author-bio">
+        {{ object.bio }}
+    </div>
+</div>

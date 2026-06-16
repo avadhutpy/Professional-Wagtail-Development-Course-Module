@@ -1,2 +1,2 @@
-wagtail==7.3.1
+wagtail==7.3.2
 bandit==1.9.4
